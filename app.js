@@ -45,7 +45,13 @@ function toast(msg, ms = 2600) {
 function updateNet() {
   const on = navigator.onLine;
   $('netDot').className = 'dot ' + (on ? 'online' : 'offline');
-  $('netText').textContent = on ? 'اینترنت وصل است (برنامه بدون آن هم کار می‌کند)' : 'حالت آفلاین';
+  $('netText').textContent = on ? 'آنلاین' : 'حالت آفلاین';
+}
+
+const BADGE = { fa: 'فا', en: 'EN', ar: 'ع' };
+function updateBadges() {
+  $('badgeA').textContent = BADGE[state.lang.A];
+  $('badgeB').textContent = BADGE[state.lang.B];
 }
 
 function fillSelect(sel, value) {
@@ -67,7 +73,7 @@ function showEmpty() {
   for (const s of ['A', 'B']) {
     const log = $('log' + s);
     if (!log.children.length) {
-      log.innerHTML = '<div class="empty">دکمه میکروفن را بزنید، صحبت کنید و دوباره بزنید تا ترجمه شود.</div>';
+      log.innerHTML = '<div class="empty"><svg class="ic"><use href="#i-chat"/></svg><span>دکمه میکروفن را بزنید، صحبت کنید<br>و دوباره بزنید تا ترجمه شود.</span></div>';
     }
   }
 }
@@ -94,7 +100,7 @@ function setBubble(el, text, lang, replayable) {
   el.append(small, span);
   if (replayable && text) {
     const b = document.createElement('button');
-    b.className = 'replay'; b.type = 'button'; b.textContent = '🔊'; b.title = 'پخش دوباره';
+    b.className = 'replay'; b.type = 'button'; b.title = 'پخش دوباره'; b.setAttribute('aria-label', 'پخش دوباره'); b.innerHTML = '<svg class="ic"><use href="#i-volume"/></svg>';
     b.onclick = () => speak(text, lang);
     el.appendChild(b);
   }
@@ -420,13 +426,15 @@ function init() {
   window.addEventListener('online', updateNet);
   window.addEventListener('offline', updateNet);
 
-  $('langA').onchange = (e) => { state.lang.A = e.target.value; };
-  $('langB').onchange = (e) => { state.lang.B = e.target.value; };
+  $('langA').onchange = (e) => { state.lang.A = e.target.value; updateBadges(); };
+  $('langB').onchange = (e) => { state.lang.B = e.target.value; updateBadges(); };
+  updateBadges();
 
   $('btnSwap').onclick = () => {
     [state.lang.A, state.lang.B] = [state.lang.B, state.lang.A];
     $('langA').value = state.lang.A;
     $('langB').value = state.lang.B;
+    updateBadges();
   };
 
   $('btnFlip').onclick = () => $('panelB').classList.toggle('flipped');

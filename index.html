@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#14181f">
+  <title>مترجم آفلاین</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- نوار وضعیت -->
+  <header class="bar">
+    <div class="status">
+      <span id="netDot" class="dot"></span>
+      <span id="netText">…</span>
+    </div>
+    <div class="bar-actions">
+      <button id="btnSwap" class="chip" title="جابجایی زبان‌ها">⇅ جابجایی</button>
+      <button id="btnFlip" class="chip" title="چرخش پنل بالا برای رودررو">⟲ رودررو</button>
+      <button id="btnSettings" class="chip" title="تنظیمات">⚙</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- پنل طرف B (بالا) -->
+    <section class="panel panel-b flipped" id="panelB" data-side="B">
+      <div class="panel-head">
+        <select id="langB" class="lang-select" aria-label="زبان طرف مقابل"></select>
+        <span class="hint" id="hintB">برای صحبت بزنید</span>
+      </div>
+      <div class="log" id="logB" aria-live="polite"></div>
+      <button class="mic" id="micB" aria-label="شروع ضبط طرف B">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.6a6 6 0 0 0 5-5.9Z"/></svg>
+      </button>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- پنل طرف A (پایین) -->
+    <section class="panel panel-a" id="panelA" data-side="A">
+      <div class="panel-head">
+        <select id="langA" class="lang-select" aria-label="زبان شما"></select>
+        <span class="hint" id="hintA">برای صحبت بزنید</span>
+      </div>
+      <div class="log" id="logA" aria-live="polite"></div>
+      <button class="mic" id="micA" aria-label="شروع ضبط طرف A">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.6a6 6 0 0 0 5-5.9Z"/></svg>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ورود متن دستی (اگر میکروفن در دسترس نبود) -->
+  <form class="manual" id="manualForm" autocomplete="off">
+    <input id="manualInput" type="text" dir="auto" placeholder="یا اینجا تایپ کنید…" aria-label="ورودی متنی">
+    <button type="submit" class="chip">ترجمه</button>
+  </form>
+
+  <!-- تنظیمات -->
+  <dialog id="settings">
+    <h2>تنظیمات</h2>
+    <label class="row"><input type="checkbox" id="optSpeak" checked> خواندن ترجمه با صدا</label>
+    <label class="row"><input type="checkbox" id="optPivot" checked> ترجمه فارسی↔عربی از طریق انگلیسی</label>
+    <label class="row">سرعت صدا
+      <input type="range" id="optRate" min="0.6" max="1.4" step="0.1" value="1">
+    </label>
+    <div id="modelBox" class="model-box" hidden>
+      <div id="modelStatus" class="engines">…</div>
+      <button class="chip" id="btnModels" type="button">دانلود مدل‌های ترجمه (یک‌بار)</button>
+    </div>
+    <div class="engines" id="engineInfo"></div>
+    <div class="row-btns">
+      <button class="chip" id="btnClear">پاک‌کردن گفتگو</button>
+      <button class="chip primary" id="btnCloseSettings">بستن</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

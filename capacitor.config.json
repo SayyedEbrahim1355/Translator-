@@ -1,5 +1,10 @@
 {
   "appId": "com.example.translator",
   "appName": "مترجم آفلاین",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }

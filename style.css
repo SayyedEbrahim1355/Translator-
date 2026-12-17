@@ -166,3 +166,10 @@ dialog h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.row[hidden] { display: none; }
+.cloud-box { padding: 6px 0 2px; }
+.sel, .key { font: inherit; font-size: 13.5px; color: var(--text); background: var(--glass-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; max-width: 58%; min-width: 0; -webkit-user-select: text; user-select: text; }
+.sel option { color: #111; }
+.key { flex: 1; }
+.note { margin: 6px 0 10px; font-size: 12px; line-height: 1.8; color: var(--muted); }

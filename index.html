@@ -94,6 +94,22 @@
     <label class="row switch-row"><span>فارسی↔عربی از طریق انگلیسی</span><input type="checkbox" id="optPivot" class="switch" checked></label>
     <label class="row"><span>سرعت صدا</span><input type="range" id="optRate" min="0.6" max="1.4" step="0.1" value="1"></label>
 
+    <div class="cloud-box">
+      <label class="row"><span>ترجمهٔ آنلاین (اختیاری)</span>
+        <select id="optCloud" class="sel">
+          <option value="none">غیرفعال — فقط آفلاین</option>
+          <option value="claude">Claude (کلید API)</option>
+          <option value="google">Google Cloud (کلید API)</option>
+          <option value="mymemory">MyMemory رایگان (بدون کلید)</option>
+        </select>
+      </label>
+      <label class="row" id="keyRow" hidden><span>کلید API</span>
+        <input type="password" id="optKey" class="key" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-… / AIza…">
+      </label>
+      <p class="note" id="cloudNote"></p>
+      <button class="btn" id="btnCloudTest" type="button"><svg class="ic"><use href="#i-cloud"/></svg> تست اتصال</button>
+    </div>
+
     <div id="modelBox" class="model-box" hidden>
       <div id="modelStatus" class="engines">…</div>
       <button class="btn" id="btnModels" type="button"><svg class="ic"><use href="#i-download"/></svg> دانلود مدل‌های ترجمه (یک‌بار)</button>
